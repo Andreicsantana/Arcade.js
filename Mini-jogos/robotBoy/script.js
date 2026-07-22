@@ -2,7 +2,7 @@ let intervalId
 let jumpHandler
 
 async function init(gameArea) {
-    const windowContext = await fetch('./index.html')
+    const windowContext = await fetch('./robotBoy.html')
     const html = await windowContext.text()
     gameArea.innerHTML = html
     const cuboBoy = gameArea.querySelector(".robotBoy")
