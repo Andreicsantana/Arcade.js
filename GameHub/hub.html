@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+
+<div id="palco"></div>
+<button onclick="testeDestroy()">sair do jogo</button>
+
+<script type="module">
+  import robotBoy from './robotBoy/robotBoy.js'
+
+  const palco = document.querySelector('#palco')
+  robotBoy.init(palco)
+
+  window.testeDestroy = () => robotBoy.destroy()
+</script>
+
