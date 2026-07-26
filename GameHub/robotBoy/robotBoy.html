@@ -1,4 +1,24 @@
-<div class="gameBoard">
-    <div class="traps"></div>
-    <div class="robotBoy"></div>
+<div class="robotBoyGame">
+    <div class="hud">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-score">0</span>
+    </div>
+    <div class="gameBoard">
+        <div class="sky"></div>
+        <div class="ground"></div>
+        <div class="traps"></div>
+        <div class="robotBoy"></div>
+
+        <div class="start-screen visible">
+            <span class="panel-title">ROBOT RUN</span>
+            <span class="panel-hint">[ESPAÇO] OU [↑] PARA PULAR OS OBSTÁCULOS</span>
+            <button class="btn-start">COMEÇAR</button>
+        </div>
+
+        <div class="gameOver-screen">
+            <span class="panel-title">GAME OVER</span>
+            <span class="panel-score">SCORE: <span class="go-score-value">0</span></span>
+            <button class="btn-restart">JOGAR NOVAMENTE</button>
+        </div>
+    </div>
 </div>

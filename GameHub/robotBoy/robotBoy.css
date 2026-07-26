@@ -1,63 +1,198 @@
-.gameBoard{
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap");
+
+.robotBoyGame {
+    --rb-accent: #39ff88;
+    --rb-danger: #ff2e6c;
     width: 100%;
-    height: 500px;
-    border: 1px solid;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: "Share Tech Mono", monospace;
+    color: #eafff2;
+    user-select: none;
+}
+
+.robotBoyGame .hud {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0 4px;
+}
+
+.robotBoyGame .hud-label {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.7rem;
+    color: var(--rb-accent);
+    letter-spacing: 1px;
+}
+
+.robotBoyGame .hud-score {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 0 0 8px var(--rb-accent);
+}
+
+.gameBoard {
+    width: 100%;
+    height: 460px;
+    border-radius: 8px;
     margin: 0 auto;
     position: relative;
     overflow: hidden;
+    background: linear-gradient(180deg, #0b0f2e 0%, #1a1140 55%, #2a123f 100%);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
 }
 
-.traps{
+.sky {
     position: absolute;
-    background-color: blue;
-    height: 80px;
-    width: 80px;
-    bottom: 0;
-    animation: trapsMove 1.5s infinite linear;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #ffffffaa, transparent),
+        radial-gradient(2px 2px at 80% 15%, #ffffff88, transparent),
+        radial-gradient(1.5px 1.5px at 50% 35%, #ffffff66, transparent),
+        radial-gradient(1.5px 1.5px at 30% 60%, #ffffff55, transparent),
+        radial-gradient(2px 2px at 65% 45%, #ffffff77, transparent);
+    opacity: 0.7;
 }
 
-.robotBoy{
+.ground {
     position: absolute;
+    left: 0;
+    right: 0;
     bottom: 0;
-    width: 60px;
+    height: 14px;
+    background: repeating-linear-gradient(
+        90deg,
+        #39ff88 0px,
+        #39ff88 18px,
+        #0b0f2e 18px,
+        #0b0f2e 36px
+    );
+    box-shadow: 0 -2px 12px rgba(57, 255, 136, 0.5);
+}
+
+.traps {
+    position: absolute;
+    bottom: 14px;
+    width: 46px;
     height: 60px;
-    left: 30px;
-    background-color: rgb(180, 3, 250);
-    
+    right: -80px;
+    background: linear-gradient(180deg, #ff5f6d 0%, #ff2e6c 60%, #b0003a 100%);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    filter: drop-shadow(0 0 10px rgba(255, 46, 108, 0.8));
+    animation: trapsMove 1.6s infinite linear;
 }
 
-.jump{
+.traps.paused {
+    animation-play-state: paused;
+}
+
+.robotBoy {
+    position: absolute;
+    bottom: 14px;
+    width: 92px;
+    height: 92px;
+    left: 30px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.robotBoy.jump {
     animation: jump 500ms ease-out;
 }
 
+.panel-title,
+.gameOver-screen .panel-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.4rem;
+    color: var(--rb-accent);
+    text-shadow: 0 0 10px var(--rb-accent), 0 0 22px var(--rb-accent);
+    text-align: center;
+}
+
+.gameOver-screen .panel-title {
+    color: var(--rb-danger);
+    text-shadow: 0 0 10px var(--rb-danger), 0 0 22px var(--rb-danger);
+}
+
+.panel-hint,
+.panel-score {
+    font-size: 0.9rem;
+    text-align: center;
+    color: #cdeee0;
+    max-width: 80%;
+}
+
+.start-screen,
+.gameOver-screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(5, 6, 20, 0.78);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+.start-screen.visible,
+.gameOver-screen.visible {
+    display: flex;
+}
+
+.btn-start,
+.btn-restart {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.75rem;
+    border: 2px solid var(--rb-accent);
+    background: transparent;
+    color: var(--rb-accent);
+    padding: 12px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 150ms ease;
+}
+
+.btn-start:hover,
+.btn-restart:hover {
+    background: var(--rb-accent);
+    color: #06110b;
+    box-shadow: 0 0 18px var(--rb-accent);
+}
+
 @keyframes trapsMove {
-    from{
+    from {
         right: -80px;
     }
-    to{
+    to {
         right: 100%;
     }
 }
 
-
-@keyframes jump{
-    0%{
-        bottom: 0;
+@keyframes jump {
+    0% {
+        bottom: 14px;
     }
-
-    40%{
-        bottom: 130px;
+    40% {
+        bottom: 144px;
     }
-
-    50%{
-        bottom: 150px;
+    50% {
+        bottom: 164px;
     }
-
-    60%{
-        bottom: 130px;
+    60% {
+        bottom: 144px;
     }
-
-    100%{
-        bottom: 0;
+    100% {
+        bottom: 14px;
     }
 }

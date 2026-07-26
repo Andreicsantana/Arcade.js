@@ -1,14 +1,71 @@
 <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCADE.JS — Mini Jogos</title>
+<link rel="stylesheet" href="./hub.css">
+</head>
+<body>
 
-<div id="palco"></div>
-<button onclick="testeDestroy()">sair do jogo</button>
+<div class="cabinet">
 
-<script type="module">
-  import robotBoy from './robotBoy/robotBoy.js'
+    <header class="marquee">
+        <h1 class="marquee-title">ARCADE<span>.JS</span></h1>
+        <p class="marquee-blink">◈ INSIRA A FICHA PARA JOGAR ◈</p>
+    </header>
 
-  const palco = document.querySelector('#palco')
-  robotBoy.init(palco)
+    <div class="screen-bezel">
+        <div class="screen" id="screen">
 
-  window.testeDestroy = () => robotBoy.destroy()
-</script>
+            <div class="scanlines" aria-hidden="true"></div>
+            <div class="vignette" aria-hidden="true"></div>
 
+            <section class="game-select" id="gameSelect">
+                <button class="cartridge" data-game="robotBoy" style="--card-accent:#ff2e88">
+                    <span class="cart-icon">🤖</span>
+                    <span class="cart-title">ROBOT RUN</span>
+                    <span class="cart-tag">RUNNER · PULE OS OBSTÁCULOS</span>
+                    <span class="cart-play">▶ JOGAR</span>
+                </button>
+
+                <button class="cartridge" data-game="snakeGame" style="--card-accent:#b967ff">
+                    <span class="cart-icon">🐍</span>
+                    <span class="cart-title">SNAKE</span>
+                    <span class="cart-tag">CLÁSSICO · COMA E CRESÇA</span>
+                    <span class="cart-play">▶ JOGAR</span>
+                </button>
+
+                <button class="cartridge" data-game="spaceInvaders" style="--card-accent:#21e6ff">
+                    <span class="cart-icon">👾</span>
+                    <span class="cart-title">SPACE INVADERS</span>
+                    <span class="cart-tag">SHOOTER · DEFENDA A TERRA</span>
+                    <span class="cart-play">▶ JOGAR</span>
+                </button>
+            </section>
+
+            <div class="game-area" id="gameArea"></div>
+
+        </div>
+    </div>
+
+    <div class="control-panel">
+        <div class="joystick" aria-hidden="true">
+            <div class="stick"></div>
+        </div>
+
+        <div class="buttons" aria-hidden="true">
+            <span class="arcade-btn btn-a"></span>
+            <span class="arcade-btn btn-b"></span>
+            <span class="arcade-btn btn-c"></span>
+        </div>
+
+        <button class="exit-btn" id="exitBtn" type="button">SAIR</button>
+    </div>
+
+    <p class="footer-note">Setas / WASD para mover · Espaço para pular ou atirar</p>
+</div>
+
+<script type="module" src="./hub.js"></script>
+</body>
+</html>

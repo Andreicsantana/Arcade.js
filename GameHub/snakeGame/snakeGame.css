@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap");
+
+.snakeGame {
+    --snake-accent: #6f00ff;
+    --snake-glow: #b967ff;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    color: #fff;
+    font-family: "Share Tech Mono", monospace;
+    user-select: none;
+}
+
+.snakeGame .score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    color: var(--snake-glow);
+    letter-spacing: 1px;
+}
+
+.snakeGame .score-value {
+    font-size: 1.6rem;
+    display: block;
+    margin-top: 6px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--snake-glow);
+}
+
+.snakeGame canvas {
+    background-color: #060010;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px rgba(185, 103, 255, 0.35), inset 0 0 40px rgba(111, 0, 255, 0.25);
+    max-width: 100%;
+}
+
+.snakeGame .menu-screen,
+.snakeGame .start-screen {
+    position: absolute;
+    inset: 0;
+    top: 66px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(6, 0, 16, 0.82);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+    text-align: center;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.snakeGame .menu-screen.visible,
+.snakeGame .start-screen.visible {
+    display: flex;
+}
+
+.snakeGame .game-over,
+.snakeGame .panel-title {
+    text-transform: uppercase;
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.3rem;
+    color: var(--snake-glow);
+    text-shadow: 0 0 10px var(--snake-glow), 0 0 22px var(--snake-glow);
+}
+
+.snakeGame .final-score,
+.snakeGame .panel-hint {
+    font-size: 0.95rem;
+    color: #ddd0ff;
+    max-width: 80%;
+}
+
+.snakeGame .btn-play,
+.snakeGame .btn-start {
+    font-family: "Press Start 2P", monospace;
+    border: 2px solid var(--snake-glow);
+    border-radius: 4px;
+    padding: 12px 18px;
+    font-size: 0.75rem;
+    color: var(--snake-glow);
+    background: transparent;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 150ms ease;
+}
+
+.snakeGame .btn-play:hover,
+.snakeGame .btn-start:hover {
+    background: var(--snake-glow);
+    color: #0d0016;
+    box-shadow: 0 0 18px var(--snake-glow);
+}

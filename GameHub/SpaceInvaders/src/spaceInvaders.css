@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap");
+
+.spaceInvadersGame {
+    --si-accent: #21e6ff;
+    --si-danger: #ff2e6c;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: "Share Tech Mono", monospace;
+    color: #eafcff;
+    user-select: none;
+}
+
+.spaceInvadersGame * {
+    box-sizing: border-box;
+}
+
+.spaceInvadersGame .hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6px;
+}
+
+.spaceInvadersGame .hud-item {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.6rem;
+    color: var(--si-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.spaceInvadersGame .hud-item > span {
+    font-size: 0.9rem;
+    color: #fff;
+    text-shadow: 0 0 8px var(--si-accent);
+}
+
+.spaceInvadersGame .hud-lives {
+    color: var(--si-danger);
+    text-shadow: 0 0 8px var(--si-danger);
+    letter-spacing: 2px;
+}
+
+.spaceInvadersGame .screenWrap {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7);
+}
+
+.spaceInvadersGame canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 20%, #0a1030 0%, #04040c 75%);
+    image-rendering: pixelated;
+}
+
+.spaceInvadersGame .start-screen,
+.spaceInvadersGame .gameOver-screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(3, 4, 14, 0.8);
+    backdrop-filter: blur(2px);
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+.spaceInvadersGame .start-screen.visible,
+.spaceInvadersGame .gameOver-screen.visible {
+    display: flex;
+}
+
+.spaceInvadersGame .panel-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.1rem;
+    color: var(--si-accent);
+    text-shadow: 0 0 10px var(--si-accent), 0 0 22px var(--si-accent);
+}
+
+.spaceInvadersGame .gameOver-screen .panel-title {
+    color: var(--si-danger);
+    text-shadow: 0 0 10px var(--si-danger), 0 0 22px var(--si-danger);
+}
+
+.spaceInvadersGame .panel-hint,
+.spaceInvadersGame .panel-score {
+    font-size: 0.85rem;
+    color: #cdeeff;
+    max-width: 85%;
+}
+
+.spaceInvadersGame .btn-start,
+.spaceInvadersGame .btn-restart {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.75rem;
+    border: 2px solid var(--si-accent);
+    background: transparent;
+    color: var(--si-accent);
+    padding: 12px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 150ms ease;
+}
+
+.spaceInvadersGame .btn-start:hover,
+.spaceInvadersGame .btn-restart:hover {
+    background: var(--si-accent);
+    color: #041014;
+    box-shadow: 0 0 18px var(--si-accent);
+}
